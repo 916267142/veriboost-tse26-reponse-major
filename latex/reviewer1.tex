@@ -35,11 +35,22 @@ Currently, the differences between the journal and conference versions are only 
 To clarify the article's contributions for a broader audience, 
 the authors should explicitly state in the text that this work extends the conference paper and summarize the primary additions at the end of the Introduction.
 \end{revcomment}
-\begin{revresponse}
-	We totally agree. We also added the following to the new version of the manuscript
-	\begin{changes}
-		This really important sentence was added to the paper.
-	\end{changes}
+
+\begin{revresponse}[Thank you for this helpful suggestion.]
+We agree that a clear summary of the additions will help readers understand the journal article's contributions.
+We added an ``Extensions'' paragraph at the end of the Introduction to explicitly identify how the journal article extends our conference paper. 
+The paragraph summarizes the added support for simulation-based and graph-based verifiers, 
+the introduction of Scenario Aggregation for simulation-based verification, 
+and the expanded related work discussion and experimental comparisons.
+
+\begin{changes}[Introduction]
+\begin{add}
+\textbf{Extensions.} Our previous work~[XX] focused on accelerating SMT-based verifiers. 
+This paper extends \textit{VeriBoost} to support simulation-based and graph-based verifiers. For simulation-based verification, 
+we introduce \emph{Scenario Aggregation} to avoid redundant analysis of failure scenarios across multiple properties. 
+We also expand the related work discussion and add experimental comparisons for both types of verifiers.
+\end{add}
+\end{changes}
 \end{revresponse}
 
 \begin{revcomment}[breakable]

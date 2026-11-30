@@ -353,3 +353,4 @@ TSWLatexianTemp*
 .vscode/*
 !.vscode
 !.vscode/settings.json
+build/*
