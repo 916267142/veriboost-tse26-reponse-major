@@ -1,7 +1,7 @@
 % Reviewer 2
 \reviewer%
 \label{rev:2}
-
+ 
 \begin{generalcomment}
 	The paper addresses an important issue in network verification: 
 	efficiently verifying that reachability-related properties are satisfied in the presence of arbitrary failures. 
@@ -9,8 +9,22 @@
 	each node is assigned its own autonomous system number (ASN), 
 	and only monotonic routing protocols/features are used.
 \end{generalcomment}
-\begin{revresponse}[Thank you for your feedback.]
-	We have carefully addressed all the issues item by item as follows.
+\begin{revresponse}[Thank you for your insightful feedback. ]
+
+These comments can help make the paper more rigorous. 
+We first briefly address your concerns here and then respond to them in detail below.
+
+Regarding ``\textit{each node is assigned its own autonomous system number (ASN)}'', we made this choice because we only had access to large-scale datasets in which each node was assigned its own ASN.
+Large-scale real-world configurations are not publicly available, and we cannot access them.
+We had access to the real-world Internet2 dataset, but it is too small, with only 10 nodes.
+Therefore, on the one hand, we have synthesized a dataset in which multiple nodes belong to the same AS (also including IS-IS, MPLS and iBGP features) to demonstrate the effectiveness of our approach.
+On the other hand, our proofs rely on general routing and forwarding behavior without relying on the assumption that ``each node is assigned its own autonomous system number (ASN)''.
+
+Regarding ``\textit{only monotonic routing protocols/features are used}'', your comment helped us realize that our previous statement was too strong.
+\textit{VeriBoost} actually requires only the weaker assumption that routing is loop-free, 
+meaning that ``\textit{routes containing loops are not propagated}''.
+We have revised the manuscript to state this assumption explicitly.
+
 \end{revresponse}
 
 \begin{revcomment}[label={comment:work-not-good}]
@@ -139,6 +153,17 @@ The axis on Figure 16 is labeled us (microseconds) but the description of the fi
 \begin{revcomment}
 It is not clear that TSE is the right venue for this work. It is much more a paper about networks and graphs than software.
 \end{revcomment}
-\begin{revresponse}
-	We agree.
+\begin{revresponse}[Thanks for your helpful feedback.]
+
+We would like to explain why we believe this work is relevant to TSE and of interest to its readership.
+
+First, verifying systems against their specifications is a classic topic in software engineering.
+Representative papers published in TSE include ``\textit{Model Checking Large Software Specifications}'' (1998)~\cite{chan1998model}, ``\textit{Automatic Analysis of Consistency between Requirements and Designs}'' (2001)~\cite{chechik2001automatic}, and ``\textit{Model Checking Software with First Order Logic Specifications Using AIG Solvers}'' (2016)~\cite{noureddine2016model}.
+
+Second, our work focuses on network verification, which checks whether a network system satisfies a given specification.
+Config2Spec~\cite{birkner2020config2spec} describes network specifications in terms of properties such as reachability, waypointing, 
+and load balancing (see Section~2 (``\textit{Motivation and Problem Definition}'') of Config2Spec).
+\textit{VeriBoost} adopts this notion of a network specification and accelerates the process of checking whether a network satisfies the specification.
+
+\printpartbibliography{birkner2020config2spec, chan1998model, chechik2001automatic, noureddine2016model}
 \end{revresponse}
