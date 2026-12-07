@@ -54,22 +54,73 @@ We also expand the related work discussion and add experimental comparisons for 
 \end{revresponse}
 
 \begin{revcomment}[breakable]
-Could Link Pruning and Link Compression also benefit data center networks (DCNs)? 
-Given that DCNs typically exhibit highly regular and symmetric topologies, 
-it would be interesting to discuss whether VeriBoost can provide additional benefits over existing DCN-specific network compression techniques, 
+Could \textit{Link Pruning} and \textit{Link Compression} also benefit data center networks (DCNs)?
+Given that DCNs typically exhibit highly regular and symmetric topologies,
+it would be interesting to discuss whether VeriBoost can provide additional benefits over existing DCN-specific network compression techniques,
 such as Bonsai and Origami.
 \end{revcomment}
-\begin{revresponse}
-	That is a great feature. Thank you.
+\begin{revresponse}[Thank you for raising this question.]
+
+We have added the scope \textit{VerBoost} that it more suitable for irregular, asymmetric networks such as WANs in the Discussion section. 
+	
+\textit{Link Pruning} and \textit{Link Compression} are primarily intended for irregular,
+	asymmetric networks such as the WANs studied in this paper.
+	In these networks,
+	some link failures may be irrelevant to the property being verified,
+	while others may have equivalent effects on that property.
+	These cases create opportunities for pruning and compression,
+	respectively.
+
+Dense,
+	highly regular,
+	and symmetric DCN topologies are outside the intended scope of these techniques.
+	We therefore make no claim that \textit{VeriBoost} provides additional benefits over DCN-specific compression techniques such as Bonsai and Origami.
+	We clarify this scope in the Discussion subsection of the Conclusion.
+
+\begin{changes}[Conclusion (Discussion)]
+\begin{add}
+\textbf{Scope.} \textit{Link Pruning} and \textit{Link Compression} are primarily intended for irregular,
+asymmetric networks such as wide-area networks (WANs).
+In such networks,
+link failures that do not affect the property under verification can be pruned,
+and link failures with equivalent effects on that property can be grouped for compression.
+Dense,
+highly regular,
+and symmetric data center network topologies fall outside the intended scope of these techniques.
+\end{add}
+\end{changes}
 \end{revresponse}
 
 \begin{revcomment}[breakable]
 VeriBoost achieves good acceleration across different network scales and fault-tolerance levels. 
 It would be helpful if the authors could further explain the underlying reasons for these improvements in real-world network scenarios.
 \end{revcomment}
-\begin{revresponse}
-	That is a great feature. Thank you.
+\begin{revresponse}[Thank you for your valuable feedback.  ]
+
+
+\textbf{We have added the underlying reasons behind the effectiveness of the two techniques in \textit{VeriBoost} in the revised paper.} \textit{Link Pruning} leverages the fact that WANs often consist of multiple autonomous systems (ASes), each managed by different operators, which naturally creates regional structures, i.e., point biconnected components, although these may not correspond strictly one-to-one with actual regions. By pruning irrelevant links, \textit{Link Pruning} effectively removes connections between unrelated regions. \textit{Link Compression}, on the other hand, exploits the sparsity of WAN topologies and the characteristics of long-distance transmissions: having a single primary link between two distant nodes can lead to practical cost savings.
+
+\begin{changes}[IV. Details]
+\begin{add}
+We studied 260 real WAN topologies~\cite{knight2011zoo} and observed that WANs naturally exhibit distinct regions (corresponding to PBCs, 
+though not strictly one-to-one).  
+One major reason for the presence of these regional structures is that WANs often consist of multiple autonomous systems (ASes) 
+and multiple service providers~\cite{kurose2007computer}.
+\end{add}
+\end{changes}
+
+\begin{changes}[IV. Details]
+\begin{add}
+We studied 260 real WAN topologies~\cite{knight2011zoo} and observed that WANs contain a large number of degree-2 nodes.  
+One major reason for this phenomenon is that WANs often span large regions, 
+sometimes covering an entire country or even globally~\cite{ye2020hoyan},
+and there is typically only a single primary link between long-distance nodes, which helps reduce deployment and operational costs. By contrast, data center networks (DCNs) are characterized by particularly dense deployments~\cite{jain2013b4, farrington2013facebook}.
+\end{add}
+\end{changes}
+
+\printpartbibliography{knight2011zoo,kurose2007computer,ye2020hoyan,jain2013b4,farrington2013facebook}
 \end{revresponse}
+
 
 \begin{revcomment}[breakable]
 It seems that the released veriboost-core repository functions as a standalone core library, 
