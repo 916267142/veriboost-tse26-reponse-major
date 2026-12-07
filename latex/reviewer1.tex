@@ -3,14 +3,16 @@
 \reviewer%
 
 \begin{generalcomment}
-	This paper presents VeriBoost, 
-	an approach to accelerating fault-tolerance verification in wide-area networks (WANs) by reducing the space of failure scenarios. 
-	VeriBoost combines two techniques: Link Pruning and Link Compression, 
-	and is integrated with SMT-based, simulation-based, and graph-based verifiers. 
-	The evaluation examines 260 real-world WAN topologies and reports verification speedups on datasets with synthesized BGP and OSPF configurations.
+The paper addresses an important research problem and presents a technically sound solution 
+that can be applied to various types of verifiers. 
+The availability of the code and dataset is a significant strength. 
+Overall, I am positive about the quality of this work. 
+The following comments are aimed at clarifying the verification guarantees, 
+better positioning the journal extensions, 
+and strengthening the interpretation of the evaluation results.
 \end{generalcomment}
-\begin{revresponse}[Thank you for your feedback.]
-	We have carefully addressed all the issues item by item as follows.
+\begin{revresponse}[Thanks for your construtive feedback. We have carefully revised the manuscript to address your comments and suggestions.]
+
 \end{revresponse}
 
 \begin{revcomment}
@@ -149,10 +151,29 @@ It seems that the released veriboost-core repository functions as a standalone c
 it must be used in conjunction with the original veriboost repository. 
 The authors should include more complete usage instructions in the paper to clarify this setup.
 \end{revcomment}
-\begin{revresponse}
-	That is a great feature. Thank you.
+\begin{revresponse}[Thank you for pointing out that it is necessary to clarify the setup.]
+
+\textbf{We have added the setup instructions to the implementation paragraph of the Evaluation section.}
+We designed \textit{VeriBoost} as a standalone core library so that different verifiers can flexibly integrate and reuse it.
+We agree that complete usage instructions are important because they make the tool easier for other researchers to use.
+
+Here, \texttt{veriboost-core} library provides the source code of \textit{VeriBoost}.
+And the original \texttt{veriboost} repository is an example implementation that uses the \texttt{veriboost-core} library.
+We highlight this distinction in the README file of the \texttt{veriboost-core} repository for clarity.
 
 \begin{changes}
+\begin{add}
+We designed \textit{VeriBoost} as a standalone Java Maven project called \texttt{veriboost-core}.
+This design allows different verifiers to reuse the same library and makes it easier to add support for new verifiers.
+A verifier can integrate the library directly by following these simple steps.
+
+\begin{itemize}
+    \item Build \texttt{veriboost-core} and install the resulting artifact in the local Maven repository.
+    \item Add \texttt{veriboost-core} as a dependency in the verifier's \texttt{pom.xml} and import it into the verifier's project.
+    \item Use the \textit{VeriBoost} API to load the network configuration and compute the symbolic link model.
+    \item Use the symbolic link model in the verifier's fault-tolerance verification workflow.
+\end{itemize}
+\end{add}
 \end{changes}
 \end{revresponse}
 
@@ -161,18 +182,23 @@ There are several minor grammatical errors and awkward expressions throughout th
 
 1. Page 8, Fig. 3: ``steps 3 and 4 are need to be executed” should be "steps 3 and 4 need to be executed".
 
-2. Page 8, Section IV-A: "The design of VeriBoost, is verifier-agnostic" contains an unnecessary comma.
+2. Page 8, Section IV-A: ``The design of VeriBoost, is verifier-agnostic" contains an unnecessary comma.
 
-3. Page 6, Section III-A: "To speedup fault tolerance verification" should be "To speed up fault-tolerance verification".
+3. Page 6, Section III-A: ``To speedup fault tolerance verification" should be "To speed up fault-tolerance verification".
 
-4. Page 15, Section V-F: "Scenario Aggregating effectively address this issue" should be "Scenario Aggregating effectively addresses this issue".
+4. Page 15, Section V-F: ``Scenario Aggregating effectively address this issue" should be "Scenario Aggregating effectively addresses this issue".
 
-5. Page 15, Section VI: "in SMT-based, simulation-based, and graph-based method" should use the plural form "methods".\textquotedblright
+5. Page 15, Section VI: ``in SMT-based, simulation-based, and graph-based method" should use the plural form "methods".\textquotedblright
 \end{revcomment}
-\begin{revresponse}
-	That is a great feature. Thank you.
+\begin{revresponse}[Thank you for helpful suggestions.]
+
+\textbf{We have carefully corrected the grammatical errors.}
+Since the comments already identify where the typos occur and specify how to correct them, we have made the corrections directly in the manuscript.
+For clarity, we have omitted the list of individual corrections from this response letter.
+We have also proofread the manuscript again to avoid similar errors as much as possible.
+
 \end{revresponse}
 
-\begin{concludingresponse}[]
-	Thank you for your valuable comments on our manuscript.
-\end{concludingresponse}
+% \begin{concludingresponse}[]
+% 	Thank you for your valuable comments on our manuscript.
+% \end{concludingresponse}

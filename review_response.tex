@@ -1,4 +1,11 @@
+% !TeX program = lualatex
 \documentclass[12pt,english,DIV=13,revnumtocomment=true]{reviewresponse}
+
+% Preserve local text colors when a tcolorbox splits across pages.
+\usepackage{iftex}
+\ifLuaTeX
+  \usepackage{luacolor}
+\fi
 
 %% Language
 \usepackage{babel}
@@ -10,7 +17,7 @@
 \usepackage{unicode-math}
 \setmainfont{Times New Roman}
 \setsansfont{Times New Roman}
-\setmonofont{Times New Roman}
+\setmonofont{Latin Modern Mono}
 \setmathfont{TeX Gyre Termes Math}
 
 %% Bibliography
