@@ -24,9 +24,36 @@ particularly for intents such as waypointing,
 where additional failures may reroute traffic through the required waypoint. 
 Scenarios with k-1, k-2, \dots, 1 failures must also be checked.
 \end{revcomment}
-\begin{revresponse}
-	We agree that the title is somewhat misleading.
-	We therefore changed it in the current version of the manuscript.
+
+\begin{revresponse}[Thank you for the careful reading and pointing out this inconsistency.]
+
+\textbf{We have revised the manuscript to clarify that verification targets scenarios with ``at most $k$ failures''.}
+We agree that, when verifying waypointing with tolerance $k$, it is necessary to check all scenarios with $k-1, k-2, \dots$ failures.
+We corrected the example following Definition~1 and resolved inconsistencies elsewhere in the manuscript.
+We also revised the experimental section to ensure that the reported results reflect this verification target.
+For brevity, we have omitted the details of the experimental revisions from this response.
+
+\begin{changes}
+\begin{remove}
+\dots, contains $C^2_5=10$ \textit{concrete failure scenarios}
+\end{remove}
+
+\begin{add}
+\dots, contains $\sum_{i=0}^{2}C(5,i)=16$ \textit{concrete failure scenarios}
+\end{add}
+\end{changes}
+
+\begin{changes}
+\begin{remove}
+For $k = 3$, verifiers only need to check \\
+$C(61, 3)=O(10^4)$ \textit{failure scenarios}, instead of $C(189, 3)=O(10^6)$. Finally, this property is checked for violation when ``Salisbury$-$Concord'' and ``Burlington$-$Durham'' fail.
+\end{remove}
+
+\begin{add}
+For $k\leq 3$, verifiers only need to check $\sum_{i=0}^{3} C(61, i)=O(10^4)$ \textit{failure scenarios}, instead of $\sum_{i=0}^{3} C(189, i)=O(10^6)$. Finally, this property is checked for violation when ``Salisbury$-$Concord'' and ``Burlington$-$Durham'' fail.
+\end{add}
+\end{changes}
+
 \end{revresponse}
 
 \begin{revcomment}
@@ -37,20 +64,21 @@ the authors should explicitly state in the text that this work extends the confe
 \end{revcomment}
 
 \begin{revresponse}[Thank you for this helpful suggestion.]
+\textbf{We have added an ``Extensions'' paragraph at the end of the Introduction to explicitly identify how the journal article extends our conference paper.} 
 We agree that a clear summary of the additions will help readers understand the journal article's contributions.
-We added an ``Extensions'' paragraph at the end of the Introduction to explicitly identify how the journal article extends our conference paper. 
-The paragraph summarizes the added support for simulation-based and graph-based verifiers, 
+The paragraph summarizes extending \textit{VeriBoost} to support simulation-based and graph-based verifiers, 
 the introduction of Scenario Aggregation for simulation-based verification, 
 and the expanded related work discussion and experimental comparisons.
 
 \begin{changes}[Introduction]
 \begin{add}
-\textbf{Extensions.} Our previous work~[XX] focused on accelerating SMT-based verifiers. 
+\textbf{Extensions.} Our previous work~\cite{kang2026veriboost} focused on accelerating SMT-based verifiers. 
 This paper extends \textit{VeriBoost} to support simulation-based and graph-based verifiers. For simulation-based verification, 
 we introduce \emph{Scenario Aggregation} to avoid redundant analysis of failure scenarios across multiple properties. 
-We also expand the related work discussion and add experimental comparisons for both types of verifiers.
+We also expand the related works and evaluations for both types of verifiers.
 \end{add}
 \end{changes}
+\printpartbibliography{kang2026veriboost}
 \end{revresponse}
 
 \begin{revcomment}[breakable]
@@ -61,34 +89,28 @@ such as Bonsai and Origami.
 \end{revcomment}
 \begin{revresponse}[Thank you for raising this question.]
 
-We have added the scope \textit{VerBoost} that it more suitable for irregular, asymmetric networks such as WANs in the Discussion section. 
-	
-\textit{Link Pruning} and \textit{Link Compression} are primarily intended for irregular,
-	asymmetric networks such as the WANs studied in this paper.
-	In these networks,
-	some link failures may be irrelevant to the property being verified,
-	while others may have equivalent effects on that property.
-	These cases create opportunities for pruning and compression,
-	respectively.
-
-Dense,
-	highly regular,
-	and symmetric DCN topologies are outside the intended scope of these techniques.
-	We therefore make no claim that \textit{VeriBoost} provides additional benefits over DCN-specific compression techniques such as Bonsai and Origami.
-	We clarify this scope in the Discussion subsection of the Conclusion.
+\textbf{We have clarified the scope of \textit{VeriBoost} in the Discussion section.}
+\textit{Link Pruning} exploits the fact that traversing certain links inevitably introduces a loop, 
+and \textit{Link Compression} exploits the presence of nodes with degree two.
+These features are common in irregular, asymmetric networks such as WANs.
+However, DCNs often exhibit highly regular and symmetric topologies that fall outside the intended scope of these techniques.
+Luckily, there are existing studies that utilize the regularity and symmetry of DCNs to accelerate verification.
+Bonsai~\cite{beckett2018bonsai} and Origami~\cite{giannarakis2019origami} propose a compression technique for DCNs that exploits their regularity and symmetry,
+and Plankton~\cite{prabhu2020plankton} uses this compression technique to accelerate fault-tolerance verification.
 
 \begin{changes}[Conclusion (Discussion)]
 \begin{add}
-\textbf{Scope.} \textit{Link Pruning} and \textit{Link Compression} are primarily intended for irregular,
-asymmetric networks such as wide-area networks (WANs).
-In such networks,
-link failures that do not affect the property under verification can be pruned,
-and link failures with equivalent effects on that property can be grouped for compression.
-Dense,
-highly regular,
-and symmetric data center network topologies fall outside the intended scope of these techniques.
+\textbf{Scope.} 
+\textit{Link Pruning} and \textit{Link Compression} are designed for irregular, asymmetric networks, such as wide-area networks (WANs).
+\textit{Link Pruning} exploits the fact that traversing certain links inevitably introduces a loop, and \textit{Link Compression} exploits the presence of degree-two nodes.
+These features are common in WANs, while data center network (DCN) topologies with highly regular and symmetric structures fall outside the scope of these techniques.
+But the approaches in~\cite{beckett2018bonsai, giannarakis2019origami, prabhu2020plankton} utilize the regularity and symmetry of DCNs to accelerate verification.
+These approaches and \textit{VeriBoost} can complement each other.
 \end{add}
 \end{changes}
+
+	
+\printpartbibliography{beckett2018bonsai, giannarakis2019origami, prabhu2020plankton}
 \end{revresponse}
 
 \begin{revcomment}[breakable]
@@ -129,6 +151,9 @@ The authors should include more complete usage instructions in the paper to clar
 \end{revcomment}
 \begin{revresponse}
 	That is a great feature. Thank you.
+
+\begin{changes}
+\end{changes}
 \end{revresponse}
 
 \begin{revcomment}[parbox=true,after upper={}]
