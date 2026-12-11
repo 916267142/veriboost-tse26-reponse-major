@@ -72,17 +72,24 @@ Section II of the paper provides an excellent overview of existing verification 
 However, it should also include discussion of more recent work explicitly targeting verification of WANs: "New Evolution of Hoyan: Enhancing Scalability, Usability, and Accuracy for Alibaba's Global WAN Verification" by Yuan et al. in SIGCOMM 2025, 
 and "A General and Efficient Approach to Verifying Traffic Load Properties under Arbitrary k Failures" by Li et al. in SIGCOMM 2024.
 \end{revcomment}
-\begin{revresponse}
-	We agree.
-
-	One cool feature is that comments are automatically labeled with the following pattern:\newline
-	\verb|comment:<rev_num>.<comment_num>|, which can then be used in a \verb|\ref|~command.
-	So this comment has number~\ref{comment:2.3}.
-	(Note that this also automatically changes if the \texttt{revnumtocomment} class option is enabled.)
-
-	To automatically add the label in front of the number, we can use \verb|\autoref|: \autoref{comment:2.3}.
-
-	It is also possible to set an additional custom label by passing the \texttt{label} option to the comment environment, e.g., \autoref{comment:work-not-good} was mean.
+\begin{revresponse}[Thank you for the valuable suggestion.]
+We agree that Hoyan is a great work for verifying WANs, and \textbf{we have added it to the Related Work section.}
+However, its source code is not publicly available, and Hoyan dynamically adjusts its device models (for simulating route propagation) to its production environment.
+These factors make it difficult to deploy Hoyan or reproduce its behavior precisely.
+For the same reasons, we did not apply \textit{VeriBoost} to Hoyan.
+\begin{changes}[Related Work]
+\add{
+Hoyan~\cite{ye2020hoyan}\footnote{Prior work~\cite{raghunathan2022acorn} describes Hoyan as a hybrid method.
+For brevity, we classify it as SMT-based because it uses an SMT solver for the final check.} uses a different encoding method.
+For a given property $s \rightarrow d$, Hoyan simulates route propagation from $d$ to $s$.
+During route propagation, Hoyan encodes the states of the links traversed by the route announcement as a Boolean constraint $R$.
+It then uses an SMT solver to find the minimum number of link failures required to make $R$ false.
+If this minimum is $m$, the fault tolerance is $m-1$.
+However, deploying Hoyan or reproducing its behavior precisely remains challenging, 
+because it is not open source and dynamically adjusts its device models (for simulating route propagation) to the production environment.
+}
+\end{changes}
+\printpartbibliography{ye2020hoyan, raghunathan2022acorn}
 \end{revresponse}
 
 
@@ -122,8 +129,69 @@ this needs to be included in the paper.
 I do not understand the following part of Theorem 3: "if two links l1 and l2 do not contain either both v1 or both v2." 
 Is this essentially saying that links that are incident with v1 and/or v2 cannot be considered for equivalence?
 \end{revcomment}
-\begin{revresponse}
-	We agree.
+\begin{revresponse}[We appreciate your insightful feedback.]
+
+% \textbf{We have modified the statement of Theorem 3 and added the explanation in the revised manuscript.}
+
+Actually, by saying ``\textit{if two links $l_1$ and $l_2$ do not contain either both $v_1$ or both $v_2$},''
+we mean ``\textit{if two links $l_1$ and $l_2$ do not satisfy
+$v_1 \in l_1 \wedge v_1 \in l_2$ or $v_2 \in l_1 \wedge v_2 \in l_2$}.''
+In other words, we want to exclude the following two cases:
+(1) $v_1 \in l_1 \wedge v_1 \in l_2$; and
+(2) $v_2 \in l_1 \wedge v_2 \in l_2$.
+Thus, links that are incident with $v_1$ and/or $v_2$ should be considered for equivalence.
+
+Thanks to this comment, we realized that the original statement of Theorem 3 was still confusing.
+\textbf{We have therefore restated Theorem 3 and added an example to explain the reasoning behind the design of this condition.}
+	
+\begin{figure}[h]
+\centering
+\includegraphics[width=3.1in]{figures/figure-theorem-example.pdf}
+\vspace{-0.05in}
+\caption{
+% \violet_modified{
+The example of \textit{Link Compression}. 
+}
+\vspace{-0.20in}
+\label{figures:figure-theorem-example}
+\end{figure}
+
+
+\begin{changes}
+\add{
+\begin{theorem} 
+\label{theorem:trivial path}
+For a network topology \( T = (V, L) \) and \(\text{property}(v_1, v_2, d, k)\), 
+if two links \(l_1\) and \(l_2\) lie on the same subpath obtained by splitting a trivial path at \(v_1\) and \(v_2\), 
+% and do not satisfy $v_1 \in l_1 \wedge v_1 \in l_2$ or $v_2 \in l_1 \wedge v_2 \in l_2$,
+then \(l_1\) and \(l_2\) are equivalent.
+\end{theorem}
+
+We use the example in Fig.~\ref{figures:figure-theorem-example}
+to explain the design of Theorem~\ref{theorem:trivial path}.
+Here, node $v_8$ is the destination node and splits the trivial path
+$v_5 \mbox{-} v_6 \mbox{-} v_8 \mbox{-} v_7$ into two subpaths:
+$v_5 \mbox{-} v_6 \mbox{-} v_8$ and $v_8 \mbox{-} v_7$.
+According to Theorem~\ref{theorem:trivial path},
+$v_6 \mbox{-} v_8$ and $v_7 \mbox{-} v_8$ belong to two different subpaths,
+so they are not equivalent because, when one of them is blocked,
+the other link still allows route propagation to continue.
+In contrast, $v_5 \mbox{-} v_6$ and $v_6 \mbox{-} v_8$ are equivalent
+because blocking either of them will block route propagation.
+}
+\end{changes}
+
+
+% Actually, this theorem is the reviewer of formal method (FM) conference recommended to write, he comments that :
+
+% \textit{``Theorem 3: `if two links $l_1$ and $l_2$ do not both contain either $v_1$ or $v_2$'. 
+% I think it should be `do not contain either both $v_1$ or both $v_2$'. 
+% I think one link having $v_1$ and the other one having $v_2$ should be allowed. 
+% Moreover, both links should be part of the same trivial path.''}
+
+% 实际上定理是想，排除这两种情况(1) $v_1 \in l_1 \wedge v_1 \in l_2$ (2) $v_2 \in l_1 \wedge v_2 \in l_2$。
+% 这两种情况下链路是不等价的。
+
 \end{revresponse}
 
 \begin{revcomment}
