@@ -122,7 +122,26 @@ If there is something about the API that is noteworthy,
 this needs to be included in the paper.
 \end{revcomment}
 \begin{revresponse}
-	We agree.
+We originally included the API description to highlight the verifier-agnostic design of VeriBoost, 
+which \textbf{allows it to be flexibly integrated with various network verifiers}. 
+In contrast, we observed that existing state-of-the-art acceleration methods are often tightly coupled with specific verifiers, 
+making integration more complex and less flexible.
+
+However, we agree that the detailed API description introduces excessive implementation details into the main text. 
+Therefore, \textbf{we have moved the API description to the appendix}, 
+and added an explanation at the end of the workflow description in the Overview section to further highlight VeriBoost's ease of integration. 
+We have also added a reference in the main text to direct readers to the appendix for detailed API information.
+
+\begin{changes}[Overview]
+\begin{add}
+The design of \textit{VeriBoost} is verifier-agnostic, allowing it to be flexibly integrated with various network verifiers.
+For example, integrating \textit{VeriBoost} with Minesweeper~\cite{beckett2017minesweeper} only requires using the link statuses provided by \textit{VeriBoost} to construct SMT formulas,
+without needing to consider how these statuses are computed.
+In contrast, the state-of-the-art (SOTA) acceleration method NetSMT~\cite{fangnetwork2023netsmt} requires modifying the variable ordering of the underlying SMT solver and adapting the standard SMT interface to exchange information with Minesweeper.
+Such a design is tightly coupled with a specific verifier, making integration more complex and less flexible.
+For the APIs and usage examples of \textit{VeriBoost}, see Appendix~A.\end{add}
+\end{changes}
+\printpartbibliography{fangnetwork2023netsmt,beckett2017minesweeper}
 \end{revresponse}
 
 \begin{revcomment}
@@ -144,21 +163,8 @@ Thus, links that are incident with $v_1$ and/or $v_2$ should be considered for e
 Thanks to this comment, we realized that the original statement of Theorem 3 was still confusing.
 \textbf{We have therefore restated Theorem 3 and added an example to explain the reasoning behind the design of this condition.}
 	
-\begin{figure}[h]
-\centering
-\includegraphics[width=3.1in]{figures/figure-theorem-example.pdf}
-\vspace{-0.05in}
-\caption{
-% \violet_modified{
-The example of \textit{Link Compression}. 
-}
-\vspace{-0.20in}
-\label{figures:figure-theorem-example}
-\end{figure}
-
-
 \begin{changes}
-\add{
+\begin{add}
 \begin{theorem} 
 \label{theorem:trivial path}
 For a network topology \( T = (V, L) \) and \(\text{property}(v_1, v_2, d, k)\), 
@@ -166,7 +172,19 @@ if two links \(l_1\) and \(l_2\) lie on the same subpath obtained by splitting a
 % and do not satisfy $v_1 \in l_1 \wedge v_1 \in l_2$ or $v_2 \in l_1 \wedge v_2 \in l_2$,
 then \(l_1\) and \(l_2\) are equivalent.
 \end{theorem}
+\end{add}
 
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=3.1in]{figures/figure-theorem-example.pdf}
+\captionof{figure}[The example of Link Compression.]{%
+  \textcolor{blue}{The example of \textit{Link Compression}.}}
+\label{figures:figure-theorem-example}
+\end{minipage}
+\end{center}
+
+\begin{add}
 We use the example in Fig.~\ref{figures:figure-theorem-example}
 to explain the design of Theorem~\ref{theorem:trivial path}.
 Here, node $v_8$ is the destination node and splits the trivial path
@@ -178,7 +196,7 @@ so they are not equivalent because, when one of them is blocked,
 the other link still allows route propagation to continue.
 In contrast, $v_5 \mbox{-} v_6$ and $v_6 \mbox{-} v_8$ are equivalent
 because blocking either of them will block route propagation.
-}
+\end{add}
 \end{changes}
 
 

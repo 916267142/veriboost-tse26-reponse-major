@@ -320,6 +320,7 @@ TSWLatexianTemp*
 
 # Portable Network Graphics
 *.png
+!/figures/api-example.png
 
 # Animated Portable Network Graphics
 *.apng
