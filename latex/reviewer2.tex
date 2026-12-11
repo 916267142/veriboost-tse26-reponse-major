@@ -27,6 +27,25 @@ We have revised the manuscript to state this assumption explicitly.
 
 \end{revresponse}
 
+\begin{revcomment}
+Observation I in Section III.A includes spurious information that doesn't address the core observation: 
+``for a given property, many failure scenarios are irrelevant." 
+First, it notes that ``local preference is not propagated among different ASes," 
+but that doesn't stop an AS from using local preference to prefer a longer route: e.g., v5 in Figure 1a could prefer the path v6, v8, v7, v2 over the path v3, v2. 
+Second, it states that path3 will never be used ``since path2 is a subsequence of path3," but path3 would never even propagated by v4, 
+because it contains a cycle. To make an argument about subsequence, path3 needs to be something like v1, v4, v9, v10, v5, v7, v2. Relatedly, 
+the end of Section III.A states that ``we only need to confirm 'the preference of a path does not decrease when prefixed by a link'," 
+but this contradicts one of BGP's core route selection criteria, prefer shorter AS paths.
+\end{revcomment}
+\begin{revresponse}[Thanks for your dedicated comment.]
+
+We think this comment is important so we want to reponse this comment at first.
+
+
+
+\end{revresponse}
+
+
 \begin{revcomment}[label={comment:work-not-good}]
 However, the paper does not provide sufficient evidence that these requirements hold for wide area networks (WANs). 
 Traditionally, 
@@ -93,28 +112,6 @@ because it is not open source and dynamically adjusts its device models (for sim
 \end{revresponse}
 
 
-\begin{revcomment}
-Observation I in Section III.A includes spurious information that doesn't address the core observation: 
-"for a given property, many failure scenarios are irrelevant." 
-First, it notes that "local preference is not propagated among different ASes," 
-but that doesn't stop an AS from using local preference to prefer a longer route: e.g., v5 in Figure 1a could prefer the path v6, v8, v7, v2 over the path v3, v2. 
-Second, it states that path3 will never be used "since path2 is a subsequence of path3," but path3 would never even propagated by v4, 
-because it contains a cycle. To make an argument about subsequence, path3 needs to be something like v1, v4, v9, v10, v5, v7, v2. Relatedly, 
-the end of Section III.A states that "we only need to confirm 'the preference of a path does not decrease when prefixed by a link'," 
-but this contradicts one of BGP's core route selection criteria, prefer shorter AS paths.
-\end{revcomment}
-\begin{revresponse}
-	We agree.
-
-	One cool feature is that comments are automatically labeled with the following pattern:\newline
-	\verb|comment:<rev_num>.<comment_num>|, which can then be used in a \verb|\ref|~command.
-	So this comment has number~\ref{comment:2.3}.
-	(Note that this also automatically changes if the \texttt{revnumtocomment} class option is enabled.)
-
-	To automatically add the label in front of the number, we can use \verb|\autoref|: \autoref{comment:2.3}.
-
-	It is also possible to set an additional custom label by passing the \texttt{label} option to the comment environment, e.g., \autoref{comment:work-not-good} was mean.
-\end{revresponse}
 
 \begin{revcomment}
 The API seems like an implementation detail, and not a core component of VeriBoost. 
